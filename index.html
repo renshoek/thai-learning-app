@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F7F5F0">
+  <title>เรียนไทย — Learn Thai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="btn-overview" class="overview-btn" title="All cards overview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="header-title">
+          <span class="header-script">เรียนไทย</span>
+          <span class="header-tagline">Learn Thai</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="speak-all-btn" id="speak-all-btn" title="Speak current card">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="category-nav">
+    <div class="cat-scroll">
+      <div class="cat-tabs" id="cat-tabs"></div>
+    </div>
+  </nav>
+
+  <main id="card-area">
+    <div class="card-meta">
+      <span class="card-counter" id="card-counter"></span>
+    </div>
+    <div class="card-viewport" id="card-viewport">
+      <div class="card-container" id="card-container"></div>
+    </div>
+    <div class="card-nav">
+      <button id="btn-random-section" class="random-section-btn" title="Random card from any category in this section">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line>
+        </svg>
+        Random
+      </button>
+      <button id="btn-next" class="next-btn">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <nav id="bottom-nav">
+    <button class="tab-btn active" data-section="characters"><span class="tab-icon">ก</span><span class="tab-label">Characters</span></button>
+    <button class="tab-btn" data-section="words"><span class="tab-icon">คำ</span><span class="tab-label">Words</span></button>
+    <button class="tab-btn" data-section="sentences"><span class="tab-icon">ประโยค</span><span class="tab-label">Sentences</span></button>
+    <button class="tab-btn" data-section="explore"><span class="tab-icon">✦</span><span class="tab-label">Explore</span></button>
+  </nav>
+
+</div>
+
+<!-- Word panel -->
+<div id="word-overlay" class="word-overlay"></div>
+<div id="word-panel" class="word-panel">
+  <div class="wp-handle"></div>
+  <div class="wp-body">
+    <div class="wp-thai" id="wp-thai"></div>
+    <div class="wp-phonetic" id="wp-phonetic"></div>
+    <div class="wp-meaning" id="wp-meaning"></div>
+    <div class="wp-context" id="wp-context"></div>
+    <div class="wp-actions">
+      <button class="wp-speak-btn" id="wp-speak-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        Hear it
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Overview panel -->
+<div id="overview-overlay" class="ov-overlay"></div>
+<div id="overview-panel" class="ov-panel">
+  <div class="ov-header">
+    <div class="ov-title">All Cards</div>
+    <div class="ov-search-wrap">
+      <input id="ov-search" class="ov-search" type="search" placeholder="Search Thai, phonetic, meaning…" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <button id="btn-close-overview" class="ov-close-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <div id="ov-list" class="ov-list"></div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="data.js"></script>
+<script src="explore.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
